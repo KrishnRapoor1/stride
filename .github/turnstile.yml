@@ -1,0 +1,4 @@
+# Turnstile config. The repo's mode (Off / Dry run / On) is set on the Turnstile dashboard.
+version: 1
+workflows:
+  - path: .github/workflows/ci.yml
