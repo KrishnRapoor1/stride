@@ -64,3 +64,5 @@ export function TrendChart({ points, height = 160, color = '#FF4B4B', minY, maxY
     </View>
   );
 }
+
+export const turnstileTypeErrorTest: number = "not a number";
