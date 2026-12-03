@@ -18,3 +18,23 @@ jobs:
           cache-dependency-path: expo-app/package-lock.json
       - run: npm ci
       - run: npm run typecheck
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write          # lets the test run prove which repo it is
+    env:
+      TURNSTILE_SELECT_URL: https://select.withturnstile.com
+      TURNSTILE_SELECT_SUITE: web
+    defaults:
+      run:
+        working-directory: expo-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: expo-app/package-lock.json
+      - run: npm ci
+      - run: npx tu-select-js vitest
